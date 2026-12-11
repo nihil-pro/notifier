@@ -1,15 +1,39 @@
 {
   "name": "light-notifier",
-  "version": "2.0.0",
+  "version": "3.0.1",
   "description": "A simple ui notifier",
-  "module": "index.js",
   "type": "module",
-  "types": "index.d.ts",
-  "keywords": ["notifications", "ui"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "notifications",
+    "ui"
+  ],
   "author": "d9151330773@icloud.com",
   "license": "ISC",
   "repository": {
     "type": "git",
     "url": "https://github.com/nihil-pro/notifier.git"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "typescript": "^5.9.3"
   }
 }

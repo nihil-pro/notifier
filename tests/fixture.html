@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Announcer fixture</title>
+  <style>
+    body { font-family: system-ui; margin: 2rem; background: #f5f5f5; }
+    dialog {
+      border: none;
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: rgba(99, 99, 99, 0.3) 0 4px 16px 0;
+      &::backdrop { background: rgba(0, 0, 0, 0.4); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Announcer test fixture</h1>
+  <p>Toasts are driven by the test runner.</p>
+  <button id="open-modal">Open modal dialog</button>
+  <dialog id="modal">
+    <h2>Modal dialog</h2>
+    <p>Announcements should appear above this dialog and its backdrop.</p>
+    <button id="close-modal">Close dialog</button>
+  </dialog>
+  <script type="module">
+    import { Announcer, Announcement } from '../dist/index.js';
+    window.Announcer = Announcer;
+    window.Announcement = Announcement;
+
+
+    const modal = document.getElementById('modal');
+    document.getElementById('open-modal').addEventListener('click', () => modal.showModal());
+    document.getElementById('close-modal').addEventListener('click', () => modal.close());
+  </script>
+</body>
+</html>
