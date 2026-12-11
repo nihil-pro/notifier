@@ -5,103 +5,95 @@ A modern alternative to Notistack (or similar).
 - Zero dependencies
 - Extra-small size
 - Customizable
+- ESM only
 
-![example](https://ibb.co/wJ7s5tN "Title")
+![example](notifications.png "Title")
 
 
 ### Usage
 ```js
 // Import in your index.js/ts
-import { Notifier } from 'light-notifier'
-new Notifier()
+import { Announcer } from 'light-notifier'
+new Announcer({})
 
 // Somewhere in your code
-import { UiNotification } from 'light-notifier'
-new UiNotification()
-        .setMessage('Default notification')
-        .show()
+import { Announcement } from 'light-notifier'
+new Announcement({ message: 'Default notification' })
 // That's all 😎
 ```
 
 ### Configuration
 ```js
-// The notifier itself
-import { Notifier } from 'light-notifier'
+// The announcer itself
+import { Announcer } from 'light-notifier'
 
-// Default alignment: vertical = bottom, horizontal = right
+// Defaults: verticalAlignment = 'bottom', horizontalAlignment = 'end',
+// autoHideDuration = infinity (visible until closed)
 
 // top-left
-new Notifier().alignToTop().alignToLeft()
+new Announcer({ verticalAlignment: 'top', horizontalAlignment: 'start' })
 
 // top-right
-new Notifier().alignToTop()
+new Announcer({ verticalAlignment: 'top' })
 
 // bottom-left
-new Notifier().alignToLeft()
+new Announcer({ horizontalAlignment: 'start' })
 
-// top-left with auto-hide
-new Notifier()
-    .alignToTop()
-    .alignToLeft()
-    .setAutoHideDurationInMs(3000)
+// bottom-right with auto-hide
+new Announcer({ autoHideDuration: 3000 })
 
 
-// The Notification
-import { UiNotification } from 'light-notifier'
-new UiNotification() 
-  .canvas() // Canvas color
-  .success() // Success color
-  .warning() // Warning color
-  .error() // Error color
-  .setMessage('Notification text')
-  .setAutoHideDurationInMs(3000) // takes precedence over Notifier.setAutoHideDurationInMs
-  .show() 
-  .hide()
+// The announcement
+import { Announcement } from 'light-notifier'
+new Announcement({
+  title: 'Optional title',
+  message: 'Notification text',
+  type: 'success', // 'error' | 'success' | 'warning' | 'info' (default)
+  duration: 3000   // takes precedence over Announcer autoHideDuration
+})
 ```
+
+An announcement is a DOM event: dispatching it via `new Announcement(...)` is enough,
+the `Announcer` instance listens on `document` and renders the toast.
+The same message is never shown twice while its toast is visible.
+Toasts stack at the configured corner: each new one appears above the previous
+with a small gap; when one is closed (or auto-hides), the rest realign.
 
 ### Customization
 ```css
 /* Somewhere in your css */
-.ui-notification {
+[role="alertdialog"].announcement {
     /*  Customize me  */
-    &.warning {  }
-    &.error {  }
-    &.success { }
-    &.closable { 
-        /*  Has an pseudo close button  */
-        &:after {
-         /* Apply icon styles here */
-        }
+    &.warning-announcement {  }
+    &.error-announcement {  }
+    &.success-announcement {  }
+
+    /*  Alignment classes applied from the Announcer config  */
+    &.top {  }
+    &.bottom {  }
+    &.start {  }
+    &.end {  }
+
+    header {
+        /*  Flexible header: title + close button  */
+        h1 {  }
+        button {  } /*  Always visible close button  */
     }
+
+    .announcement-message {  }
 }
-```
-
-#### Tricks
-It's a bad practice, but anyway
-```typescript
-// Somewhere in your d.ts
-declare global {
-  interface Window {
-    UiNotification: UiNotification
-  }
-}
-
-// In your index.js
-Reflect.set(window, 'UiNotification', UiNotification)
-
-// Anywhere in your code
-new UiNotification()
- .setMessage('I am available in global context')
 ```
 
 ### FAQ
 - <b>Does it work on {Some-browser-version}</b><br/>
-  It works anywhere, where the hidePopover is supported. See the [Caniuse](https://caniuse.com/mdn-api_htmlelement_hidepopover).<br/>
+  It works anywhere, where the Popover API is supported. See the [Caniuse](https://caniuse.com/mdn-api_htmlelement_showpopover).<br/>
   Chromium > 114; Safari > 17; Opera > 100; Firefox > 125 e.t.c
-- <b>Can I add some html to notification?</b> <br />
-  Not in this library. The notification should be simple.
+- <b>Can I add some html to announcement?</b> <br />
+  Not in this library. The announcement should be simple.
   If you need something more complicated, use dialog instead.<br/>
+- <b>CommonJS?</b><br/>
+  No, the package is ESM only. Use `import` (or dynamic `import()`).
 
 You can open an issue,
-or vote for an existing one about adding an icon and a title for notification,
+or vote for an existing one about adding an icon for announcement,
 similar to [Notification](https://developer.mozilla.org/en-US/docs/Web/API/Notification)
