@@ -6,7 +6,7 @@ interface AnnouncementInit {
   message: string;
 
   /** Announcement type */
-  type?: 'error' | 'success' | 'warning' | 'info';
+  severity?: 'error' | 'success' | 'warning' | 'info';
 
   /** Announcement visibility duration in ms */
   duration?: number;
@@ -16,14 +16,14 @@ interface AnnouncementInit {
 export class Announcement extends Event {
   title: string | undefined;
   message: string;
-  severity: AnnouncementInit['type'];
+  severity: AnnouncementInit['severity'];
   duration?: number;
 
   constructor(init: AnnouncementInit) {
     super('announcement');
     this.title = init.title;
     this.message = init.message;
-    this.severity = init.type || 'info';
+    this.severity = init.severity || 'info';
     this.duration = init.duration;
     document.dispatchEvent(this);
   }

@@ -1,5 +1,4 @@
 ## Notifier
-
 A modern alternative to Notistack (or similar).
 - Framework-agnostic
 - Zero dependencies
@@ -53,11 +52,9 @@ new Announcement({
 })
 ```
 
-An announcement is a DOM event: dispatching it via `new Announcement(...)` is enough,
-the `Announcer` instance listens on `document` and renders the toast.
+An announcement is a DOM event: dispatching it via `new Announcement(...)` is enough, the `Announcer` instance listens on `document` and renders the toast.
 The same message is never shown twice while its toast is visible.
-Toasts stack at the configured corner: each new one appears above the previous
-with a small gap; when one is closed (or auto-hides), the rest realign.
+Toasts stack at the configured corner: each new one appears above the previous with a small gap; when one is closed (or auto-hides), the rest realign.
 
 ### Customization
 ```css
@@ -93,7 +90,3 @@ with a small gap; when one is closed (or auto-hides), the rest realign.
   If you need something more complicated, use dialog instead.<br/>
 - <b>CommonJS?</b><br/>
   No, the package is ESM only. Use `import` (or dynamic `import()`).
-
-You can open an issue,
-or vote for an existing one about adding an icon for announcement,
-similar to [Notification](https://developer.mozilla.org/en-US/docs/Web/API/Notification)

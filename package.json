@@ -1,6 +1,6 @@
 {
   "name": "light-notifier",
-  "version": "2.0.1",
+  "version": "3.0.1",
   "description": "A simple ui notifier",
   "type": "module",
   "main": "./dist/index.js",

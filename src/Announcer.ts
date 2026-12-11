@@ -4,18 +4,28 @@ const style = `
 <style>
     [role="alertdialog"].announcement {
         font-family: system-ui;
+        min-width: 200px;
         max-width: 300px;
         position: fixed; 
         box-shadow: rgba(99, 99, 99, 0.2) 0 2px 8px 0;
         border-radius: 1rem;
         border: none;
-        padding: 1rem;
+        padding-block: .5rem;
+        padding-inline-start: .7rem;
+        padding-inline-end: .5rem;
+        display: flex;
+        flex-direction: column;
+        gap: .3rem;
+        background-color: Canvas;
         inset: unset;
+        & .announcement-message {
+          white-space: pre;
+          text-wrap: pretty;
+        }
         header {
             display: flex;
-            align-items: start;
+            align-items: center;
             gap: .5rem;
-            margin-bottom: .5rem;
             h1 {
                 flex: 1;
                 margin: 0;
@@ -42,9 +52,26 @@ const style = `
         &.bottom { bottom: calc(1rem + var(--stack-offset, 0px)) };
         &.start { left: 1rem };
         &.end { right: 1rem };
-        &.warning-announcement { background-color: #fed945; }
-        &.error-announcement { background-color: #fc3232; color: #fff }
-        &.success-announcement { background-color: #21ba72; color: #fff }
+        &.warning-announcement { 
+          background-color: #fed945; 
+          & > h1 { 
+            color: #000;
+          }
+        }
+        &.error-announcement { 
+          background-color: #fc3232; 
+          color: #fff;
+          & > h1 { 
+            color: #fff;
+          }
+        }
+        &.success-announcement { 
+          background-color: #21ba72; 
+          color: #fff;
+          & > h1 { 
+            color: #fff;
+          }
+        }
     }
 </style>
 `
@@ -192,9 +219,3 @@ export class Announcer {
     node.appendChild(announcement);
   }
 }
-
-// declare global {
-//   interface DocumentEventMap {
-//     announcement: Announcement;
-//   }
-// }
